@@ -159,6 +159,8 @@ $bricks = [
             ['name' => 'Wontia AIP', 'url' => 'https://app.wontia.com/login', 'status' => 'available', 'child' => true],
             ['name' => 'Wontia Web Intelligence', 'url' => '/#domain-arch', 'status' => 'available', 'child' => true],
             ['name' => 'Wontia IA Annotation Manager', 'url' => '/ia-annotation', 'status' => 'available'],
+            ['name' => 'Wontia AIT', 'url' => '/wontia-ait', 'status' => 'development'],
+            ['name' => 'Wontia Medical Care', 'url' => '/wontia-medical-care', 'status' => 'available'],
             ['name' => 'Wontia Food Security', 'url' => '/#food-security', 'status' => 'development'],
             ['name' => 'Wontia Health', 'url' => '/#domain-arch', 'status' => 'future'],
             ['name' => 'Wontia Agriculture', 'url' => '/#domain-arch', 'status' => 'future'],

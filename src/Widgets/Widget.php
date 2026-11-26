@@ -45,6 +45,12 @@ abstract class Widget
     }
 
     private static array $savedCache = [];
+    private static string $pageContext = '';
+
+    public static function setPageContext(string $slug): void
+    {
+        self::$pageContext = $slug;
+    }
 
     protected function mergeConfig(array $config): array
     {
@@ -76,6 +82,9 @@ abstract class Widget
 
     protected function translate(string $key, $default = ''): string
     {
+        if (self::$pageContext !== '' && self::$pageContext !== 'home') {
+            $key = self::$pageContext . '_' . $key;
+        }
         return \App\Core\Lang::get($key, (string)$default);
     }
 

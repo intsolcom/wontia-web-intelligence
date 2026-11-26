@@ -36,7 +36,7 @@ class FeaturesWidget extends Widget
             $html .= '
     <div class="card reveal">
       <div class="img-swap">
-        <svg class="img-a img-fallback" viewBox="0 0 400 180" fill="none"><rect width="400" height="180" fill="#EBE9F5"/><rect x="40" y="40" width="320" height="100" rx="12" fill="#fff" stroke="#DCCFFF" stroke-width="1"/><circle cx="200" cy="90" r="25" fill="#EDE9FE"/><text x="200" y="96" text-anchor="middle" fill="#7C3AED" font-size="16" font-weight="700">' . $this->esc($card['title'][0] ?? '?') . '</text></svg>
+        <svg class="img-a img-fallback" viewBox="0 0 400 180" fill="none"><rect width="400" height="180" fill="#EBE9F5"/><rect x="40" y="40" width="320" height="100" rx="12" fill="#fff" stroke="#DCCFFF" stroke-width="1"/><circle cx="200" cy="90" r="25" fill="#EDE9FE"/><text x="200" y="96" text-anchor="middle" fill="#7C3AED" font-size="16" font-weight="700">' . $this->esc(mb_substr((string)($card['title'] ?? ''), 0, 1) ?: '?') . '</text></svg>
         <svg class="img-b img-fallback" viewBox="0 0 400 180" fill="none"><rect width="400" height="180" fill="#F3F3EF"/><circle cx="200" cy="88" r="40" fill="none" stroke="#DCCFFF" stroke-width="1"/><circle cx="200" cy="88" r="20" fill="#B89EFF" opacity="0.3"/></svg>
       </div>
       <div style="padding:0 28px 32px"><div style="font-size:15px;font-weight:700;color:#1A1A1E;margin-bottom:6px">' . $this->esc($card['title']) . '</div><div style="font-size:12px;color:#6B6B6B;line-height:1.6">' . $this->esc($card['desc']) . '</div></div>
