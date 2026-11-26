@@ -27,17 +27,17 @@ class WontiaBusinessWidget extends Widget
         $html = '
 <section id="business" style="padding:100px 40px;max-width:1100px;margin:0 auto">
   <div style="text-align:center;margin-bottom:56px" class="reveal">
-    <div class="badge" style="background:#D9F2E2;color:#4A9E6E;margin-bottom:16px">' . $this->esc($c['status_label']) . '</div>
-    <h2 style="font-size:clamp(30px,5vw,44px);font-weight:800;color:#1A1A1E;letter-spacing:-0.02em;margin-bottom:16px">' . $this->esc($c['headline']) . '</h2>
-    <p style="font-size:15px;color:#6B6B6B;line-height:1.8;max-width:680px;margin:0 auto">' . $this->esc($c['subtitle']) . '</p>
+    <div class="badge" style="background:#D9F2E2;color:#4A9E6E;margin-bottom:16px">' . $this->esc($this->translate('biz_status', (string)$c['status_label'])) . '</div>
+    <h2 style="font-size:clamp(30px,5vw,44px);font-weight:800;color:#1A1A1E;letter-spacing:-0.02em;margin-bottom:16px">' . $this->esc($this->translate('biz_headline', (string)$c['headline'])) . '</h2>
+    <p style="font-size:15px;color:#6B6B6B;line-height:1.8;max-width:680px;margin:0 auto">' . $this->esc($this->translate('biz_subtitle', (string)$c['subtitle'])) . '</p>
   </div>
   <div class="grid-3">';
-        foreach ($caps as $cap) {
+        foreach ($caps as $i => $cap) {
             $html .= '
     <div class="card reveal card-padded">
       <div style="font-size:24px;margin-bottom:12px">&#x25C6;</div>
-      <div style="font-size:15px;font-weight:700;color:#1A1A1E;margin-bottom:6px">' . $this->esc($cap['title']) . '</div>
-      <div style="font-size:12px;color:#6B6B6B;line-height:1.6">' . $this->esc($cap['desc']) . '</div>
+      <div style="font-size:15px;font-weight:700;color:#1A1A1E;margin-bottom:6px">' . $this->esc($this->translate('biz_cap' . ($i + 1) . '_title', (string)$cap['title'])) . '</div>
+      <div style="font-size:12px;color:#6B6B6B;line-height:1.6">' . $this->esc($this->translate('biz_cap' . ($i + 1) . '_desc', (string)$cap['desc'])) . '</div>
     </div>';
         }
         $html .= '</div></section>';

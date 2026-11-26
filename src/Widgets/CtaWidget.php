@@ -24,9 +24,9 @@ class CtaWidget extends Widget
     {
         $c = $this->mergeConfig($config);
         return '<section style="padding:120px 40px;text-align:center;max-width:680px;margin:0 auto" class="reveal">
-  <h2 style="font-size:36px;font-weight:800;color:#1A1A1E;letter-spacing:-0.02em;margin-bottom:16px">' . $this->esc($c['title']) . '</h2>
-  <p style="font-size:16px;color:#6B6B6B;line-height:1.7;margin-bottom:36px">' . $this->esc($c['description']) . '</p>
-  <a href="' . $this->esc($c['button_url']) . '" class="btn-primary">' . $this->esc($c['button_text']) . '</a>
+  <h2 style="font-size:36px;font-weight:800;color:#1A1A1E;letter-spacing:-0.02em;margin-bottom:16px">' . $this->esc($this->translate('cta_title', (string)$c['title'])) . '</h2>
+  <p style="font-size:16px;color:#6B6B6B;line-height:1.7;margin-bottom:36px">' . $this->esc($this->translate('cta_description', (string)$c['description'])) . '</p>
+  <a href="' . $this->esc($c['button_url']) . '" class="btn-primary">' . $this->esc($this->translate('cta_button', (string)$c['button_text'])) . '</a>
 </section>';
     }
 }

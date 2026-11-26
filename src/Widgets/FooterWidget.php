@@ -53,7 +53,7 @@ class FooterWidget extends Widget
         $tr = self::tr();
         $solutions = $this->safeJson($c['solutions']);
         $coAdmin = trim((string)($c['address_co_admin'] ?? ''));
-        $solMap = ['available' => ['dot' => '#4A9E6E', 'label' => 'AVAILABLE'], 'development' => ['dot' => '#D4A54A', 'label' => 'IN DEVELOPMENT'], 'future' => ['dot' => '#7C3AED', 'label' => 'FUTURE']];
+        $solMap = ['available' => ['dot' => '#4A9E6E', 'label' => $this->translate('status_available', 'AVAILABLE')], 'development' => ['dot' => '#D4A54A', 'label' => $this->translate('status_development', 'IN DEVELOPMENT')], 'future' => ['dot' => '#7C3AED', 'label' => $this->translate('status_future', 'FUTURE')]];
         $solHtml = '<div style="display:flex;flex-direction:column;gap:8px;min-width:240px">
       <div style="font-size:10px;font-weight:700;color:#9A9A9A;text-transform:uppercase">' . $this->esc($tr['solutions']) . '</div>';
         foreach ($solutions as $s) {

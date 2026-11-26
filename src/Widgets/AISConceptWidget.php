@@ -36,39 +36,39 @@ class AISConceptWidget extends Widget
 <section id="ais-concept" style="padding:100px 40px;background:#F6F6F3">
   <div style="max-width:1100px;margin:0 auto;text-align:center">
     <div class="reveal" style="margin-bottom:16px">
-      <span style="font-size:11px;font-weight:700;color:#7C3AED;letter-spacing:0.1em;text-transform:uppercase">' . $this->esc($c['section_label']) . '</span>
+      <span style="font-size:11px;font-weight:700;color:#7C3AED;letter-spacing:0.1em;text-transform:uppercase">' . $this->esc($this->translate('ais_concept_label', (string)$c['section_label'])) . '</span>
     </div>
-    <h2 class="reveal" style="font-size:clamp(28px,5vw,42px);font-weight:800;color:#1A1A1E;letter-spacing:-0.02em;margin-bottom:16px">' . $this->esc($c['headline']) . '</h2>
-    <p class="reveal" style="font-size:15px;color:#6B6B6B;line-height:1.8;max-width:680px;margin:0 auto 48px">' . $this->esc($c['subtitle']) . '</p>
+    <h2 class="reveal" style="font-size:clamp(28px,5vw,42px);font-weight:800;color:#1A1A1E;letter-spacing:-0.02em;margin-bottom:16px">' . $this->esc($this->translate('ais_concept_headline', (string)$c['headline'])) . '</h2>
+    <p class="reveal" style="font-size:15px;color:#6B6B6B;line-height:1.8;max-width:680px;margin:0 auto 48px">' . $this->esc($this->translate('ais_concept_subtitle', (string)$c['subtitle'])) . '</p>
 
     <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:0;max-width:560px;margin:0 auto 48px">
       <div style="padding:22px 40px;border-radius:16px;text-align:center;width:100%;background:linear-gradient(135deg,#9B8CDE,#B89EFF);color:#fff;box-shadow:0 12px 40px rgba(156,140,222,.35)">
         <div style="font-size:22px;font-weight:800;letter-spacing:-0.02em;margin-bottom:4px">WONTIA</div>
-        <div style="font-size:12px;opacity:.85;font-weight:500">' . $this->esc($c['wontia_desc']) . '</div>
+        <div style="font-size:12px;opacity:.85;font-weight:500">' . $this->esc($this->translate('ais_concept_wontia', (string)$c['wontia_desc'])) . '</div>
       </div>
       <div style="width:2px;height:24px;background:#DCCFFF"></div>
       <div style="padding:18px 32px;border-radius:14px;text-align:center;width:100%;background:#FBFBF9;border:2px solid #DCCFFF">
         <div style="font-size:16px;font-weight:700;color:#7C3AED;margin-bottom:4px">AIS</div>
-        <div style="font-size:12px;color:#6B6B6B">' . $this->esc($c['ais_desc']) . '</div>
+        <div style="font-size:12px;color:#6B6B6B">' . $this->esc($this->translate('ais_concept_ais', (string)$c['ais_desc'])) . '</div>
       </div>
       <div style="width:2px;height:24px;background:repeating-linear-gradient(0deg,#DCCFFF 0,#DCCFFF 4px,transparent 4px,transparent 8px)"></div>
       <div style="padding:18px 32px;border-radius:14px;text-align:center;width:100%;background:#EDE9FE;border:1px solid rgba(156,140,222,.3)">
         <div style="font-size:16px;font-weight:700;color:#7C3AED;margin-bottom:4px">TIA Core</div>
-        <div style="font-size:12px;color:#6B6B6B">' . $this->esc($c['tia_desc']) . '</div>
+        <div style="font-size:12px;color:#6B6B6B">' . $this->esc($this->translate('ais_concept_tia', (string)$c['tia_desc'])) . '</div>
       </div>
       <div style="width:2px;height:24px;background:repeating-linear-gradient(0deg,#DCCFFF 0,#DCCFFF 4px,transparent 4px,transparent 8px)"></div>
       <div style="padding:16px 24px;border-radius:12px;text-align:center;width:100%;background:#1A1A1E;border:1px dashed rgba(156,140,222,.2)">
         <div style="font-size:13px;font-weight:600;color:#B89EFF;margin-bottom:4px">DOMAIN INTELLIGENCE</div>
-        <div style="font-size:11px;color:#8b8fa3">' . $this->esc($c['domains_desc']) . '</div>
+        <div style="font-size:11px;color:#8b8fa3">' . $this->esc($this->translate('ais_concept_domains', (string)$c['domains_desc'])) . '</div>
       </div>
     </div>
 
     <div class="grid-3">';
-        foreach ($diffs as $d) {
+        foreach ($diffs as $i => $d) {
             $html .= '
       <div class="card reveal card-padded" style="text-align:left">
-        <div style="font-size:13px;font-weight:700;color:#1A1A1E;margin-bottom:6px">' . $this->esc($d['title']) . '</div>
-        <p style="font-size:12px;color:#6B6B6B;line-height:1.6">' . $this->esc($d['desc']) . '</p>
+        <div style="font-size:13px;font-weight:700;color:#1A1A1E;margin-bottom:6px">' . $this->esc($this->translate('ais_concept_diff' . ($i + 1) . '_title', (string)$d['title'])) . '</div>
+        <p style="font-size:12px;color:#6B6B6B;line-height:1.6">' . $this->esc($this->translate('ais_concept_diff' . ($i + 1) . '_desc', (string)$d['desc'])) . '</p>
       </div>';
         }
         $html .= '

@@ -35,8 +35,8 @@ class PlatformArchWidget extends Widget
 <section id="platform-arch" style="padding:100px 40px;background:linear-gradient(180deg,#F6F6F3,#F3F3EF)">
   <div style="max-width:1100px;margin:0 auto">
     <div style="text-align:center;margin-bottom:56px" class="reveal">
-      <h2 style="font-size:clamp(28px,5vw,42px);font-weight:800;color:#1A1A1E;letter-spacing:-0.02em;margin-bottom:16px">' . $this->esc($c['headline']) . '</h2>
-      <p style="font-size:15px;color:#6B6B6B;line-height:1.8;max-width:640px;margin:0 auto">' . $this->esc($c['subtitle']) . '</p>
+      <h2 style="font-size:clamp(28px,5vw,42px);font-weight:800;color:#1A1A1E;letter-spacing:-0.02em;margin-bottom:16px">' . $this->esc($this->translate('pa_headline', (string)$c['headline'])) . '</h2>
+      <p style="font-size:15px;color:#6B6B6B;line-height:1.8;max-width:640px;margin:0 auto">' . $this->esc($this->translate('pa_subtitle', (string)$c['subtitle'])) . '</p>
     </div>
     <div class="reveal" style="display:flex;flex-direction:column;gap:0;max-width:720px;margin:0 auto">';
 
@@ -55,9 +55,9 @@ class PlatformArchWidget extends Widget
         <div class="card" style="flex:1;margin-bottom:' . ($isLast ? '0' : '12px') . ';padding:18px 22px;border-left:3px solid ' . $color . '">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
             <span style="font-size:10px;font-weight:700;color:' . $color . ';background:' . $color . '1A;padding:2px 8px;border-radius:4px;letter-spacing:0.05em">0' . ($i + 1) . '</span>
-            <span style="font-size:14px;font-weight:700;color:#1A1A1E">' . $this->esc($layer['label']) . '</span>
+            <span style="font-size:14px;font-weight:700;color:#1A1A1E">' . $this->esc($this->translate('pa_layer_' . ($i + 1) . '_label', (string)$layer['label'])) . '</span>
           </div>
-          <div style="font-size:12px;color:#6B6B6B;line-height:1.6">' . $this->esc($layer['desc']) . '</div>
+          <div style="font-size:12px;color:#6B6B6B;line-height:1.6">' . $this->esc($this->translate('pa_layer_' . ($i + 1) . '_desc', (string)$layer['desc'])) . '</div>
         </div>
       </div>';
         }
@@ -66,7 +66,7 @@ class PlatformArchWidget extends Widget
     </div>
     <div style="text-align:center;margin-top:48px" class="reveal">
       <div style="display:inline-flex;align-items:center;gap:8px;background:#EDE9FE;padding:10px 20px;border-radius:24px;font-size:12px;color:#7C3AED;font-weight:600">
-        <span style="font-size:16px">&#x21BB;</span> Continuous feedback loop — every outcome improves the system
+        <span style="font-size:16px">&#x21BB;</span> ' . $this->esc($this->translate('pa_feedback', 'Continuous feedback loop — every outcome improves the system')) . '
       </div>
     </div>
   </div>

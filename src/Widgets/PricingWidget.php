@@ -23,7 +23,7 @@ class PricingWidget extends Widget
     {
         $c = $this->mergeConfig($config);
         return '<section id="precios" style="padding:60px 20px;min-height:400px" class="reveal">
-  <div data-ice-pricing data-ice-workspace="' . $this->esc($c['ice_workspace']) . '" data-ice-title="' . $this->esc($c['title']) . '" data-ice-subtitle="' . $this->esc($c['subtitle']) . '"></div>
+  <div data-ice-pricing data-ice-workspace="' . $this->esc($c['ice_workspace']) . '" data-ice-title="' . $this->esc($this->translate('pricing_title', (string)$c['title'])) . '" data-ice-subtitle="' . $this->esc($this->translate('pricing_subtitle', (string)$c['subtitle'])) . '"></div>
 </section>';
     }
 }

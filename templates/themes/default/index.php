@@ -13,11 +13,14 @@ require_once ROOT_DIR . '/templates/themes/_shared/brand.php';
 AnalyticsService::track($_SERVER['REQUEST_URI'], $_SERVER['HTTP_REFERER'] ?? '', $_SERVER['HTTP_USER_AGENT'] ?? '');
 
 ?><!DOCTYPE html>
-<html lang="es">
+<html lang="<?= \App\Core\Lang::current() ?>">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <?= SeoService::metaTags($pageMeta) ?>
+    <link rel="alternate" hreflang="es" href="https://wontia.com/?lang=es" />
+    <link rel="alternate" hreflang="en" href="https://wontia.com/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://wontia.com/" />
     <?= wwi_favicon_links() ?: '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' rx=\'10\' fill=\'%239B8CDE\'/%3E%3Ctext x=\'16\' y=\'23\' font-family=\'sans-serif\' font-size=\'20\' font-weight=\'800\' fill=\'white\' text-anchor=\'middle\'%3EW%3C/text%3E%3C/svg%3E" />' ?>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script src="/ice-pricing.js" defer></script>
@@ -111,46 +114,55 @@ if ($brandPrimary && preg_match('/^#[0-9a-fA-F]{6}$/', (string)$brandPrimary)):
     <?php endif; ?>
   </div>
   <div class="nav-links" style="display:flex;align-items:center;gap:22px">
-    <a href="/#ais-concept">AIS</a>
-    <a href="/#tia-command">TIA</a>
+    <a href="/#ais-concept"><?= htmlspecialchars(t('nav_ais', 'AIS')) ?></a>
+    <a href="/#tia-command"><?= htmlspecialchars(t('nav_tia', 'TIA')) ?></a>
     <div class="nav-item">
-      <button type="button" class="nav-sol" aria-haspopup="true" aria-expanded="false">Soluciones <span class="nav-chev">&#9662;</span></button>
+      <button type="button" class="nav-sol" aria-haspopup="true" aria-expanded="false"><?= htmlspecialchars(t('nav_solutions', 'Solutions')) ?> <span class="nav-chev">&#9662;</span></button>
       <div class="nav-dropdown">
-        <a href="/#business" class="nd-item"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Business<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E">AVAILABLE</span></a>
-        <a href="https://app.wontia.com/login" class="nd-item nd-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia AIP<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E">AVAILABLE</span></a>
-        <a href="/#domain-arch" class="nd-item nd-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Web Intelligence<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E">AVAILABLE</span></a>
+        <a href="/#business" class="nd-item"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Business<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+        <a href="https://app.wontia.com/login" class="nd-item nd-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia AIP<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+        <a href="/#domain-arch" class="nd-item nd-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Web Intelligence<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
         <div class="nd-sep"></div>
-        <a href="/ia-annotation" class="nd-item"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia IA Annotation Manager<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E">AVAILABLE</span></a>
+        <a href="/ia-annotation" class="nd-item"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia IA Annotation Manager<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
         <div class="nd-sep"></div>
-        <a href="/#food-security" class="nd-item"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Food Security<span class="nd-badge" style="background:#F7E8C8;color:#D4A54A">IN DEVELOPMENT</span></a>
+        <a href="/#food-security" class="nd-item"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Food Security<span class="nd-badge" style="background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
         <div class="nd-sep"></div>
-        <a href="/#domain-arch" class="nd-item"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Health<span class="nd-badge" style="background:#EDE9FE;color:#7C3AED">FUTURE</span></a>
-        <a href="/#domain-arch" class="nd-item"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Agriculture<span class="nd-badge" style="background:#EDE9FE;color:#7C3AED">FUTURE</span></a>
-        <a href="/#domain-arch" class="nd-item"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Industry<span class="nd-badge" style="background:#EDE9FE;color:#7C3AED">FUTURE</span></a>
-        <a href="/#domain-arch" class="nd-item"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Logistics<span class="nd-badge" style="background:#EDE9FE;color:#7C3AED">FUTURE</span></a>
-        <a href="/#domain-arch" class="nd-item"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Education<span class="nd-badge" style="background:#EDE9FE;color:#7C3AED">FUTURE</span></a>
+        <?php if ((int)\App\Core\Config::get('SITE_ID', 1) === 1): ?>
+        <a href="/wontia-medical-care" class="nd-item"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Medical Care<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+        <?php else: ?>
+        <a href="/#domain-arch" class="nd-item"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Health<span class="nd-badge" style="background:#EDE9FE;color:#7C3AED"><?= htmlspecialchars(t('status_future', 'FUTURE')) ?></span></a>
+        <?php endif; ?>
+        <a href="/#domain-arch" class="nd-item"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Agriculture<span class="nd-badge" style="background:#EDE9FE;color:#7C3AED"><?= htmlspecialchars(t('status_future', 'FUTURE')) ?></span></a>
+        <a href="/#domain-arch" class="nd-item"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Industry<span class="nd-badge" style="background:#EDE9FE;color:#7C3AED"><?= htmlspecialchars(t('status_future', 'FUTURE')) ?></span></a>
+        <a href="/#domain-arch" class="nd-item"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Logistics<span class="nd-badge" style="background:#EDE9FE;color:#7C3AED"><?= htmlspecialchars(t('status_future', 'FUTURE')) ?></span></a>
+        <a href="/#domain-arch" class="nd-item"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Education<span class="nd-badge" style="background:#EDE9FE;color:#7C3AED"><?= htmlspecialchars(t('status_future', 'FUTURE')) ?></span></a>
       </div>
     </div>
   </div>
   <div style="display:flex;align-items:center;gap:12px">
-    <a href="https://app.wontia.com/login" class="btn-primary nav-cta" style="padding:9px 22px;font-size:13px;box-shadow:0 4px 16px rgba(156,140,222,.3)">Ingresar</a>
-    <button type="button" class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <?= (new \App\Widgets\LanguageSwitcherWidget())->render(['enabled' => true]) ?>
+    <a href="https://app.wontia.com/login" class="btn-primary nav-cta" style="padding:9px 22px;font-size:13px;box-shadow:0 4px 16px rgba(156,140,222,.3)"><?= htmlspecialchars(t('nav_signin', 'Sign in')) ?></a>
+    <button type="button" class="nav-hamburger" aria-label="<?= htmlspecialchars(t('nav_menu', 'Menu')) ?>"><span></span><span></span><span></span></button>
   </div>
   <div class="nav-mobile" id="navMobile">
-    <a href="/#ais-concept">AIS</a>
-    <a href="/#tia-command">TIA</a>
-    <div class="nm-title">Soluciones</div>
-    <a href="/#business"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Business<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E">AVAILABLE</span></a>
-    <a href="https://app.wontia.com/login" class="nm-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia AIP<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E">AVAILABLE</span></a>
-    <a href="/#domain-arch" class="nm-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Web Intelligence<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E">AVAILABLE</span></a>
-    <a href="/ia-annotation"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia IA Annotation Manager<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E">AVAILABLE</span></a>
-    <a href="/#food-security"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Food Security<span class="nd-badge" style="margin-left:auto;background:#F7E8C8;color:#D4A54A">IN DEVELOPMENT</span></a>
-    <a href="/#domain-arch"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Health<span class="nd-badge" style="margin-left:auto;background:#EDE9FE;color:#7C3AED">FUTURE</span></a>
-    <a href="/#domain-arch"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Agriculture<span class="nd-badge" style="margin-left:auto;background:#EDE9FE;color:#7C3AED">FUTURE</span></a>
-    <a href="/#domain-arch"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Industry<span class="nd-badge" style="margin-left:auto;background:#EDE9FE;color:#7C3AED">FUTURE</span></a>
-    <a href="/#domain-arch"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Logistics<span class="nd-badge" style="margin-left:auto;background:#EDE9FE;color:#7C3AED">FUTURE</span></a>
-    <a href="/#domain-arch"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Education<span class="nd-badge" style="margin-left:auto;background:#EDE9FE;color:#7C3AED">FUTURE</span></a>
-    <a href="https://app.wontia.com/login" class="btn-primary" style="margin-top:18px;text-align:center;padding:12px 20px">Ingresar</a>
+    <a href="/#ais-concept"><?= htmlspecialchars(t('nav_ais', 'AIS')) ?></a>
+    <a href="/#tia-command"><?= htmlspecialchars(t('nav_tia', 'TIA')) ?></a>
+    <div class="nm-title"><?= htmlspecialchars(t('nav_solutions', 'Solutions')) ?></div>
+    <a href="/#business"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Business<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+    <a href="https://app.wontia.com/login" class="nm-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia AIP<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+    <a href="/#domain-arch" class="nm-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Web Intelligence<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+    <a href="/ia-annotation"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia IA Annotation Manager<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+    <a href="/#food-security"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Food Security<span class="nd-badge" style="margin-left:auto;background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
+    <?php if ((int)\App\Core\Config::get('SITE_ID', 1) === 1): ?>
+    <a href="/wontia-medical-care"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Medical Care<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+    <?php else: ?>
+    <a href="/#domain-arch"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Health<span class="nd-badge" style="margin-left:auto;background:#EDE9FE;color:#7C3AED"><?= htmlspecialchars(t('status_future', 'FUTURE')) ?></span></a>
+    <?php endif; ?>
+    <a href="/#domain-arch"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Agriculture<span class="nd-badge" style="margin-left:auto;background:#EDE9FE;color:#7C3AED"><?= htmlspecialchars(t('status_future', 'FUTURE')) ?></span></a>
+    <a href="/#domain-arch"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Industry<span class="nd-badge" style="margin-left:auto;background:#EDE9FE;color:#7C3AED"><?= htmlspecialchars(t('status_future', 'FUTURE')) ?></span></a>
+    <a href="/#domain-arch"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Logistics<span class="nd-badge" style="margin-left:auto;background:#EDE9FE;color:#7C3AED"><?= htmlspecialchars(t('status_future', 'FUTURE')) ?></span></a>
+    <a href="/#domain-arch"><span class="nd-dot" style="background:#7C3AED"></span>Wontia Education<span class="nd-badge" style="margin-left:auto;background:#EDE9FE;color:#7C3AED"><?= htmlspecialchars(t('status_future', 'FUTURE')) ?></span></a>
+    <a href="https://app.wontia.com/login" class="btn-primary" style="margin-top:18px;text-align:center;padding:12px 20px"><?= htmlspecialchars(t('nav_signin', 'Sign in')) ?></a>
   </div>
 </nav>
 

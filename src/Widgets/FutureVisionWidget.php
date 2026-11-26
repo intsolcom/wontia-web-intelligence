@@ -34,9 +34,9 @@ class FutureVisionWidget extends Widget
         $c = $this->mergeConfig($config);
         $domains = $this->safeJson($c['domains']);
         $statusColors = [
-            'available' => ['bg' => '#D9F2E2', 'text' => '#4A9E6E', 'label' => 'AVAILABLE'],
-            'development' => ['bg' => '#F7E8C8', 'text' => '#D4A54A', 'label' => 'IN DEVELOPMENT'],
-            'future' => ['bg' => '#EDE9FE', 'text' => '#7C3AED', 'label' => 'FUTURE'],
+            'available' => ['bg' => '#D9F2E2', 'text' => '#4A9E6E', 'label' => $this->translate('status_available', 'AVAILABLE')],
+            'development' => ['bg' => '#F7E8C8', 'text' => '#D4A54A', 'label' => $this->translate('status_development', 'IN DEVELOPMENT')],
+            'future' => ['bg' => '#EDE9FE', 'text' => '#7C3AED', 'label' => $this->translate('status_future', 'FUTURE')],
         ];
         $html = '
 <section id="future" style="padding:100px 40px;background:#1A1A1E;color:#e1e4ed;position:relative;overflow:hidden">
@@ -45,9 +45,9 @@ class FutureVisionWidget extends Widget
   </div>
   <div style="max-width:1100px;margin:0 auto;position:relative;z-index:1">
     <div style="text-align:center;margin-bottom:48px" class="reveal">
-      <div class="badge" style="background:rgba(155,140,222,0.15);color:#B89EFF;margin-bottom:16px">ONE PLATFORM · ONE INTELLIGENCE · MULTIPLE DOMAINS</div>
-      <h2 style="font-size:clamp(28px,5vw,42px);font-weight:800;color:#fff;letter-spacing:-0.02em;margin-bottom:16px">' . $this->esc($c['headline']) . '</h2>
-      <p style="font-size:15px;color:#8b8fa3;line-height:1.8;max-width:680px;margin:0 auto">' . $this->esc($c['subtitle']) . '</p>
+      <div class="badge" style="background:rgba(155,140,222,0.15);color:#B89EFF;margin-bottom:16px">' . $this->esc($this->translate('fv_badge', 'ONE PLATFORM · ONE INTELLIGENCE · MULTIPLE DOMAINS')) . '</div>
+      <h2 style="font-size:clamp(28px,5vw,42px);font-weight:800;color:#fff;letter-spacing:-0.02em;margin-bottom:16px">' . $this->esc($this->translate('fv_headline', (string)$c['headline'])) . '</h2>
+      <p style="font-size:15px;color:#8b8fa3;line-height:1.8;max-width:680px;margin:0 auto">' . $this->esc($this->translate('fv_subtitle', (string)$c['subtitle'])) . '</p>
     </div>
     <div style="display:flex;align-items:center;justify-content:center;margin-bottom:48px" class="reveal">
       <div style="text-align:center">
@@ -56,20 +56,20 @@ class FutureVisionWidget extends Widget
         <div style="display:inline-block;padding:14px 28px;background:rgba(155,140,222,0.12);border:1px solid rgba(155,140,222,0.2);border-radius:16px;color:#B89EFF;font-weight:700;font-size:17px;margin-bottom:12px">TIA Core</div>
         <div style="font-size:14px;color:#B89EFF;font-weight:700;margin:8px 0">&#x2B07;</div>
         <div style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;color:#8b8fa3;font-size:12px;font-weight:600">
-          <span style="color:#B89EFF">&#x25C6;</span> DOMAIN INTELLIGENCE LAYER
+          <span style="color:#B89EFF">&#x25C6;</span> ' . $this->esc($this->translate('fv_domain_layer', 'DOMAIN INTELLIGENCE LAYER')) . '
         </div>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px">';
 
-        foreach ($domains as $dom) {
+        foreach ($domains as $i => $dom) {
             $sc = $statusColors[$dom['status']] ?? $statusColors['future'];
             $html .= '
       <div class="reveal" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px;text-align:center;transition:border-color .3s">
         <div style="font-size:28px;margin-bottom:12px">' . $dom['icon'] . '</div>
         <div style="display:inline-block;padding:3px 12px;border-radius:20px;font-size:9px;font-weight:700;background:' . $sc['bg'] . ';color:' . $sc['text'] . ';margin-bottom:10px;letter-spacing:0.05em">' . $sc['label'] . '</div>
-        <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">' . $this->esc($dom['name']) . '</div>
-        <div style="font-size:11px;color:#8b8fa3;line-height:1.5">' . $this->esc($dom['desc']) . '</div>
+        <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">' . $this->esc($this->translate('fv_name_' . ($i + 1), (string)$dom['name'])) . '</div>
+        <div style="font-size:11px;color:#8b8fa3;line-height:1.5">' . $this->esc($this->translate('fv_desc_' . ($i + 1), (string)$dom['desc'])) . '</div>
       </div>';
         }
 

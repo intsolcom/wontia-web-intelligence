@@ -38,9 +38,9 @@ class TrustWidget extends Widget
 <section id="trust" style="padding:100px 40px;background:#FBFBF9">
   <div style="max-width:1100px;margin:0 auto">
     <div style="text-align:center;margin-bottom:56px" class="reveal">
-      <div class="badge" style="background:#D9F2E2;color:#4A9E6E;margin-bottom:16px">ENTERPRISE TRUST</div>
-      <h2 style="font-size:clamp(28px,5vw,42px);font-weight:800;color:#1A1A1E;letter-spacing:-0.02em;margin-bottom:16px">' . $this->esc($c['headline']) . '</h2>
-      <p style="font-size:15px;color:#6B6B6B;line-height:1.8;max-width:680px;margin:0 auto">' . $this->esc($c['subtitle']) . '</p>
+      <div class="badge" style="background:#D9F2E2;color:#4A9E6E;margin-bottom:16px">' . $this->esc($this->translate('trust_badge', 'ENTERPRISE TRUST')) . '</div>
+      <h2 style="font-size:clamp(28px,5vw,42px);font-weight:800;color:#1A1A1E;letter-spacing:-0.02em;margin-bottom:16px">' . $this->esc($this->translate('trust_headline', (string)$c['headline'])) . '</h2>
+      <p style="font-size:15px;color:#6B6B6B;line-height:1.8;max-width:680px;margin:0 auto">' . $this->esc($this->translate('trust_subtitle', (string)$c['subtitle'])) . '</p>
     </div>
     <div style="display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:64px;flex-wrap:wrap" class="reveal">';
 
@@ -50,8 +50,8 @@ class TrustWidget extends Widget
             $html .= '
       <div style="text-align:center;padding:28px 24px;background:#F6F6F3;border-radius:20px;min-width:200px;flex:1;max-width:260px;position:relative">
         <div style="width:48px;height:48px;border-radius:14px;background:' . $sc . ';display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:20px;font-weight:800;color:#fff">' . ($i + 1) . '</div>
-        <div style="font-size:12px;font-weight:700;color:' . $sc . ';letter-spacing:0.1em;margin-bottom:8px">' . $this->esc($step['step']) . '</div>
-        <div style="font-size:12px;color:#6B6B6B;line-height:1.6">' . $this->esc($step['desc']) . '</div>
+        <div style="font-size:12px;font-weight:700;color:' . $sc . ';letter-spacing:0.1em;margin-bottom:8px">' . $this->esc($this->translate('trust_step_' . ($i + 1) . '_label', (string)$step['step'])) . '</div>
+        <div style="font-size:12px;color:#6B6B6B;line-height:1.6">' . $this->esc($this->translate('trust_step_' . ($i + 1) . '_desc', (string)$step['desc'])) . '</div>
       </div>';
             if ($i < count($steps) - 1) {
                 $html .= '<div style="font-size:24px;color:#DCCFFF;padding:0 8px;font-weight:300;align-self:center">&#x279E;</div>';
@@ -62,14 +62,14 @@ class TrustWidget extends Widget
     </div>
     <div class="grid-2">';
 
-        foreach ($pillars as $p) {
+        foreach ($pillars as $i => $p) {
             $bg = $p['bg'] ?? '#EDE9FE';
             $html .= '
       <div class="card reveal card-padded" style="display:flex;gap:16px;align-items:flex-start">
         <div style="width:44px;height:44px;border-radius:12px;background:' . $bg . ';display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">' . $p['icon'] . '</div>
         <div>
-          <div style="font-size:14px;font-weight:700;color:#1A1A1E;margin-bottom:4px">' . $this->esc($p['title']) . '</div>
-          <div style="font-size:12px;color:#6B6B6B;line-height:1.6">' . $this->esc($p['desc']) . '</div>
+          <div style="font-size:14px;font-weight:700;color:#1A1A1E;margin-bottom:4px">' . $this->esc($this->translate('trust_pillar_' . ($i + 1) . '_title', (string)$p['title'])) . '</div>
+          <div style="font-size:12px;color:#6B6B6B;line-height:1.6">' . $this->esc($this->translate('trust_pillar_' . ($i + 1) . '_desc', (string)$p['desc'])) . '</div>
         </div>
       </div>';
         }
