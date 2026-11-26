@@ -124,8 +124,14 @@ if ($brandPrimary && preg_match('/^#[0-9a-fA-F]{6}$/', (string)$brandPrimary)):
         <a href="/#domain-arch" class="nd-item nd-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Web Intelligence<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
         <div class="nd-sep"></div>
         <a href="/ia-annotation" class="nd-item"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia IA Annotation Manager<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+        <?php if ((int)\App\Core\Config::get('SITE_ID', 1) === 1): ?>
+        <a href="/wontia-polaris" class="nd-item"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Polaris<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+        <?php endif; ?>
         <div class="nd-sep"></div>
         <a href="/wontia-ait" class="nd-item"><span class="nd-dot" style="background:#D4A54A"></span>Wontia AIT<span class="nd-badge" style="background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
+        <?php if ((int)\App\Core\Config::get('SITE_ID', 1) === 1): ?>
+        <a href="/wontia-data-collection-manager" class="nd-item"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Data Collection<span class="nd-badge" style="background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
+        <?php endif; ?>
         <div class="nd-sep"></div>
         <a href="/#food-security" class="nd-item"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Food Security<span class="nd-badge" style="background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
         <div class="nd-sep"></div>
@@ -154,7 +160,13 @@ if ($brandPrimary && preg_match('/^#[0-9a-fA-F]{6}$/', (string)$brandPrimary)):
     <a href="https://app.wontia.com/login" class="nm-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia AIP<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
     <a href="/#domain-arch" class="nm-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Web Intelligence<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
     <a href="/ia-annotation"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia IA Annotation Manager<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+    <?php if ((int)\App\Core\Config::get('SITE_ID', 1) === 1): ?>
+    <a href="/wontia-polaris"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Polaris<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+    <?php endif; ?>
     <a href="/wontia-ait"><span class="nd-dot" style="background:#D4A54A"></span>Wontia AIT<span class="nd-badge" style="margin-left:auto;background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
+    <?php if ((int)\App\Core\Config::get('SITE_ID', 1) === 1): ?>
+    <a href="/wontia-data-collection-manager"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Data Collection<span class="nd-badge" style="margin-left:auto;background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
+    <?php endif; ?>
     <a href="/#food-security"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Food Security<span class="nd-badge" style="margin-left:auto;background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
     <?php if ((int)\App\Core\Config::get('SITE_ID', 1) === 1): ?>
     <a href="/wontia-medical-care"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Medical Care<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
