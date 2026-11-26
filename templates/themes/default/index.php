@@ -8,6 +8,11 @@ use App\Widgets\WidgetRegistry;
 $page = $page ?? ['title' => Config::get('site_name', 'Wontia'), 'meta_title' => '', 'meta_description' => '', 'slug' => ''];
 $sections = $sections ?? [];
 $pageMeta = array_merge($page, ['meta_title' => $page['meta_title'] ?: $page['title']]);
+$slugMeta = (string)($page['slug'] ?? '');
+if ($slugMeta !== '') {
+    $pageMeta['meta_title'] = \App\Core\Lang::get($slugMeta . '_meta_title', $pageMeta['meta_title']);
+    $pageMeta['meta_description'] = \App\Core\Lang::get($slugMeta . '_meta_description', $pageMeta['meta_description']);
+}
 require_once ROOT_DIR . '/templates/themes/_shared/brand.php';
 
 AnalyticsService::track($_SERVER['REQUEST_URI'], $_SERVER['HTTP_REFERER'] ?? '', $_SERVER['HTTP_USER_AGENT'] ?? '');

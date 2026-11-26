@@ -49,12 +49,12 @@ class HeroEvolvedWidget extends Widget
     </svg>
   </div>
   <div style="position:relative;z-index:1">
-    <div style="font-size:10px;font-weight:700;color:#7C3AED;letter-spacing:0.15em;margin-bottom:24px;text-transform:uppercase">' . $this->esc($c['eyebrow']) . '</div>
-    <h1 style="font-size:clamp(42px,8vw,72px);font-weight:800;color:#1A1A1E;line-height:1.08;letter-spacing:-0.03em;margin-bottom:24px">' . $c['headline'] . '</h1>
-    <p style="font-size:18px;color:#6B6B6B;line-height:1.8;max-width:700px;margin:0 auto 40px">' . $this->esc($c['subtitle']) . '</p>
+    <div style="font-size:10px;font-weight:700;color:#7C3AED;letter-spacing:0.15em;margin-bottom:24px;text-transform:uppercase">' . $this->esc($this->translate('hero_eyebrow', (string)$c['eyebrow'])) . '</div>
+    <h1 style="font-size:clamp(42px,8vw,72px);font-weight:800;color:#1A1A1E;line-height:1.08;letter-spacing:-0.03em;margin-bottom:24px">' . $this->translate('hero_headline', (string)$c['headline']) . '</h1>
+    <p style="font-size:18px;color:#6B6B6B;line-height:1.8;max-width:700px;margin:0 auto 40px">' . $this->esc($this->translate('hero_subtitle', (string)$c['subtitle'])) . '</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="' . $this->esc($c['cta_primary_url']) . '" class="btn-primary" style="padding:16px 40px;font-size:16px">' . $this->esc($c['cta_primary_text']) . '</a>
-      <a href="' . $this->esc($c['cta_secondary_url']) . '" class="btn-outline" style="padding:16px 40px;font-size:16px">' . $this->esc($c['cta_secondary_text']) . '</a>
+      <a href="' . $this->esc($c['cta_primary_url']) . '" class="btn-primary" style="padding:16px 40px;font-size:16px">' . $this->esc($this->translate('hero_cta1', (string)$c['cta_primary_text'])) . '</a>
+      <a href="' . $this->esc($c['cta_secondary_url']) . '" class="btn-outline" style="padding:16px 40px;font-size:16px">' . $this->esc($this->translate('hero_cta2', (string)$c['cta_secondary_text'])) . '</a>
     </div>
   </div>
 </section>';

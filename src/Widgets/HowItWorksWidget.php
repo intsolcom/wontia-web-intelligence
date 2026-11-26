@@ -26,12 +26,12 @@ class HowItWorksWidget extends Widget
         $html = '<section id="funciona" style="padding:80px 40px;background:#F3F3EF">
   <div style="max-width:1100px;margin:0 auto">
     <div style="text-align:center;margin-bottom:60px" class="reveal">
-      <h2 style="font-size:34px;font-weight:800;color:#1A1A1E;letter-spacing:-0.02em;margin-bottom:12px">' . $this->esc($c['title']) . '</h2>
-      <p style="font-size:15px;color:#6B6B6B">' . $this->esc($c['subtitle']) . '</p>
+      <h2 style="font-size:34px;font-weight:800;color:#1A1A1E;letter-spacing:-0.02em;margin-bottom:12px">' . $this->esc($this->translate('how_title', (string)$c['title'])) . '</h2>
+      <p style="font-size:15px;color:#6B6B6B">' . $this->esc($this->translate('how_subtitle', (string)$c['subtitle'])) . '</p>
     </div>
     <div class="grid-3">';
         $svgIdx = 0;
-        foreach ($steps as $step) {
+        foreach ($steps as $i => $step) {
             if ($step['image']) {
                 $imgHtml = '<img src="' . $this->esc($step['image']) . '" alt="' . $this->esc($step['title']) . '" style="max-width:100%;max-height:140px;border-radius:12px;object-fit:contain">';
             } else {
@@ -46,8 +46,8 @@ class HowItWorksWidget extends Widget
           <div class="img-a img-fallback" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">' . $imgHtml . '</div>
           <div class="img-b img-fallback" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">' . $imgHtml . '</div>
         </div>
-        <div style="font-size:17px;font-weight:700;color:#1A1A1E;margin-bottom:10px">' . $this->esc($step['title']) . '</div>
-        <div style="font-size:13px;color:#6B6B6B;line-height:1.7">' . $this->esc($step['desc']) . '</div>
+        <div style="font-size:17px;font-weight:700;color:#1A1A1E;margin-bottom:10px">' . $this->esc($this->translate('how_' . ($i + 1) . '_title', (string)$step['title'])) . '</div>
+        <div style="font-size:13px;color:#6B6B6B;line-height:1.7">' . $this->esc($this->translate('how_' . ($i + 1) . '_desc', (string)$step['desc'])) . '</div>
       </div>';
             $svgIdx++;
         }
