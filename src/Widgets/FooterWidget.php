@@ -7,8 +7,8 @@ class FooterWidget extends Widget
     {
         $es = \App\Core\Lang::current() === 'es';
         return $es
-            ? ['solutions' => 'Soluciones', 'powered' => 'Desarrollado por', 'through' => 'A través de', 'by' => 'por', 'admin_office' => 'Oficina Administrativa', 'commercial_office' => 'Oficina Comercial']
-            : ['solutions' => 'Solutions', 'powered' => 'Powered by', 'through' => 'Through', 'by' => 'by', 'admin_office' => 'Administrative Office', 'commercial_office' => 'Commercial Office'];
+            ? ['solutions' => 'Soluciones', 'powered' => 'Desarrollado por', 'through' => 'A través de', 'by' => 'por', 'admin_office' => 'Oficina Administrativa', 'commercial_office' => 'Oficina Comercial', 'available_title' => 'Disponibles', 'dev_title' => 'En desarrollo', 'future_title' => 'Futuro', 'contact_title' => 'Contacto', 'about' => 'Wontia es un Applied Intelligence System impulsado por TIA. Una plataforma, una inteligencia, múltiples dominios.']
+            : ['solutions' => 'Solutions', 'powered' => 'Powered by', 'through' => 'Through', 'by' => 'by', 'admin_office' => 'Administrative Office', 'commercial_office' => 'Commercial Office', 'available_title' => 'Available', 'dev_title' => 'In development', 'future_title' => 'Future', 'contact_title' => 'Contact', 'about' => 'Wontia is an Applied Intelligence System powered by TIA. One platform, one intelligence, multiple domains.'];
     }
 
     public static function meta(): array { return ['id' => 'footer', 'name' => 'Footer', 'icon' => 'layout-bottom', 'category' => 'footer', 'version' => '1.0.0']; }
@@ -56,18 +56,21 @@ class FooterWidget extends Widget
         $tr = self::tr();
         $solutions = $this->safeJson($c['solutions']);
         $coAdmin = trim((string)($c['address_co_admin'] ?? ''));
-        $solMap = ['available' => ['dot' => '#4A9E6E', 'label' => $this->translate('status_available', 'AVAILABLE')], 'development' => ['dot' => '#D4A54A', 'label' => $this->translate('status_development', 'IN DEVELOPMENT')], 'future' => ['dot' => '#7C3AED', 'label' => $this->translate('status_future', 'FUTURE')]];
-        $solHtml = '<div style="display:flex;flex-direction:column;gap:8px;min-width:240px">
-      <div style="font-size:10px;font-weight:700;color:#9A9A9A;text-transform:uppercase">' . $this->esc($tr['solutions']) . '</div>';
+        $solDot = ['available' => '#4A9E6E', 'development' => '#D4A54A', 'future' => '#7C3AED'];
+        $grp = ['available' => [], 'development' => [], 'future' => []];
         foreach ($solutions as $s) {
-            $stKey = (string)($s['status'] ?? 'future');
-            $st = $solMap[$stKey] ?? null;
-            $stDot = $st['dot'] ?? '#0077C2';
-            $stLabel = $st['label'] ?? $stKey;
-            $isChild = !empty($s['child']);
-            $solHtml .= '<a href="' . $this->esc($s['url'] ?? '#domain-arch') . '" style="font-size:' . ($isChild ? '11px' : '12px') . ';color:#4A4A4A;text-decoration:none;font-weight:' . ($isChild ? '400' : '600') . ';' . ($isChild ? 'padding-left:14px' : '') . '">' . $this->esc($s['name']) . ' <span style="color:' . $stDot . ';font-size:8px;font-weight:700;letter-spacing:.04em">' . $this->esc($stLabel) . '</span></a>';
+            $k = in_array((string)($s['status'] ?? ''), ['available', 'development', 'future'], true) ? (string)$s['status'] : 'future';
+            $grp[$k][] = $s;
         }
-        $solHtml .= '</div>';
+        $col = function (array $items, string $key) use ($solDot) {
+            $html = '';
+            foreach ($items as $s) {
+                $isChild = !empty($s['child']);
+                $html .= '<a href="' . $this->esc($s['url'] ?? '#domain-arch') . '" style="display:flex;align-items:center;gap:7px;font-size:' . ($isChild ? '11px' : '12px') . ';color:#4A4A4A;text-decoration:none;font-weight:' . ($isChild ? '400' : '600') . ';' . ($isChild ? 'padding-left:14px' : '') . ';padding:3px 0"><span style="width:6px;height:6px;border-radius:50%;background:' . $solDot[$key] . ';flex-shrink:0"></span>' . $this->esc($s['name']) . '</a>';
+            }
+            return $html;
+        };
+        $colTitle = '<div style="font-size:10px;font-weight:700;color:#9A9A9A;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">';
         return '
 <footer class="footer">
   <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
@@ -79,30 +82,40 @@ class FooterWidget extends Widget
       <span style="font-size:10px;color:#DCCFFF">|</span>
       <span style="font-size:11px;color:#9A9A9A">' . $this->esc($tr['through']) . ' <strong style="color:#2F2F2F">Nearshore Dev MarcasBPO</strong></span>
     </div>
-    <div style="font-size:11px;color:#9A9A9A">' . $this->esc($c['copyright']) . '</div>
+    <div style="font-size:11px;color:#9A9A9A">&copy; ' . $year . ' | ' . $this->esc($c['copyright']) . '</div>
   </div>
 </footer>
-<div style="padding:32px 40px;background:#F3F3EF;border-top:1px solid rgba(80,80,80,0.04)">
-  <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px">
-    ' . $solHtml . '
-    <div style="display:flex;flex-direction:column;gap:8px;min-width:240px">
-      <div style="font-size:10px;font-weight:700;color:#9A9A9A;text-transform:uppercase">&#x1f1fa;&#x1f1f8; Intsolcom, LLC</div>
-      <div style="font-size:12px;color:#4A4A4A">&#x1f4cd; ' . $this->esc($c['address_us']) . '</div>
-      <div style="font-size:12px;color:#4A4A4A">&#x1f4de; <a href="tel:' . $this->esc($c['phone_us']) . '" style="color:#4A4A4A;text-decoration:none">' . $this->esc($c['phone_us']) . '</a></div>
-      <div style="font-size:12px;color:#4A4A4A">&#x2709; <a href="mailto:' . $this->esc($c['email_us']) . '" style="color:#4A4A4A;text-decoration:none">' . $this->esc($c['email_us']) . '</a></div>
+<div style="padding:40px 40px 32px;background:#F3F3EF;border-top:1px solid rgba(80,80,80,0.04)">
+  <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:28px">
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:210px;flex:1.3">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:38px;height:38px;border-radius:11px;background:#ffffff;border:1px solid rgba(156,140,222,.35);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;background-image:linear-gradient(135deg,#9B8CDE,#B89EFF);-webkit-background-clip:text;background-clip:text;color:transparent">W</div>
+        <span style="font-size:15px;font-weight:700;color:#2F2F2F;letter-spacing:-0.02em">' . $this->esc($c['brand_name']) . '</span>
+      </div>
+      <p style="font-size:12px;color:#6B6B6B;line-height:1.7;max-width:260px;margin:0">' . $this->esc($tr['about']) . '</p>
     </div>
-    <div style="display:flex;flex-direction:column;gap:8px;min-width:280px">
-      <div style="font-size:10px;font-weight:700;color:#9A9A9A;text-transform:uppercase">&#x1f1e8;&#x1f1f4; Intsolcom SAS</div>
-      ' . ($coAdmin !== '' ? '<div style="font-size:12px;color:#4A4A4A;line-height:1.5">&#x1f3db;&#xfe0f; <strong style="color:#2F2F2F">' . $this->esc($tr['admin_office']) . '</strong><br>' . $this->esc($coAdmin) . '</div>' : '') . '
-      <div style="font-size:12px;color:#4A4A4A;line-height:1.5">' . ($coAdmin !== '' ? '&#x1f3e2; <strong style="color:#2F2F2F">' . $this->esc($tr['commercial_office']) . '</strong><br>' : '&#x1f4cd; ') . $this->esc($c['address_co']) . '</div>
-      <div style="font-size:12px;color:#4A4A4A">&#x1f4de; <a href="tel:' . $this->esc($c['phone_co']) . '" style="color:#4A4A4A;text-decoration:none">' . $this->esc($c['phone_co']) . '</a></div>
-      <div style="font-size:12px;color:#4A4A4A">&#x2709; <a href="mailto:' . $this->esc($c['email_co']) . '" style="color:#4A4A4A;text-decoration:none">' . $this->esc($c['email_co']) . '</a></div>
+    <div style="display:flex;flex-direction:column;gap:2px;min-width:170px;flex:1">
+      ' . $colTitle . $this->esc($tr['available_title']) . '</div>' . $col($grp['available'], 'available') . '
     </div>
-    <div style="display:flex;flex-direction:column;gap:8px;min-width:180px">
-      <div style="font-size:10px;font-weight:700;color:#9A9A9A;text-transform:uppercase">' . $this->esc($tr['powered']) . '</div>
-      <div style="display:flex;align-items:center;gap:8px">
-        <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#9B8CDE,#B89EFF);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff">W</div>
-        <div><div style="font-size:11px;font-weight:700;color:#2F2F2F">' . $this->esc($c['brand_name']) . '</div><div style="font-size:9px;color:#9A9A9A">' . $this->esc($tr['by']) . ' MarcasBPO</div></div>
+    <div style="display:flex;flex-direction:column;gap:2px;min-width:170px;flex:1">
+      ' . $colTitle . $this->esc($tr['dev_title']) . '</div>' . $col($grp['development'], 'development') . '
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2px;min-width:170px;flex:1">
+      ' . $colTitle . $this->esc($tr['future_title']) . '</div>' . $col($grp['future'], 'future') . '
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:230px;flex:1.2">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:10px;font-weight:700;color:#9A9A9A;text-transform:uppercase;letter-spacing:.08em">&#x1f1fa;&#x1f1f8; Intsolcom, LLC</div>
+        <div style="font-size:12px;color:#4A4A4A">&#x1f4cd; ' . $this->esc($c['address_us']) . '</div>
+        <div style="font-size:12px;color:#4A4A4A">&#x1f4de; <a href="tel:' . $this->esc($c['phone_us']) . '" style="color:#4A4A4A;text-decoration:none">' . $this->esc($c['phone_us']) . '</a></div>
+        <div style="font-size:12px;color:#4A4A4A">&#x2709; <a href="mailto:' . $this->esc($c['email_us']) . '" style="color:#4A4A4A;text-decoration:none">' . $this->esc($c['email_us']) . '</a></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:10px;font-weight:700;color:#9A9A9A;text-transform:uppercase;letter-spacing:.08em">&#x1f1e8;&#x1f1f4; Intsolcom SAS</div>
+        ' . ($coAdmin !== '' ? '<div style="font-size:12px;color:#4A4A4A;line-height:1.5">&#x1f3db;&#xfe0f; <strong style="color:#2F2F2F">' . $this->esc($tr['admin_office']) . '</strong><br>' . $this->esc($coAdmin) . '</div>' : '') . '
+        <div style="font-size:12px;color:#4A4A4A;line-height:1.5">' . ($coAdmin !== '' ? '&#x1f3e2; <strong style="color:#2F2F2F">' . $this->esc($tr['commercial_office']) . '</strong><br>' : '&#x1f4cd; ') . $this->esc($c['address_co']) . '</div>
+        <div style="font-size:12px;color:#4A4A4A">&#x1f4de; <a href="tel:' . $this->esc($c['phone_co']) . '" style="color:#4A4A4A;text-decoration:none">' . $this->esc($c['phone_co']) . '</a></div>
+        <div style="font-size:12px;color:#4A4A4A">&#x2709; <a href="mailto:' . $this->esc($c['email_co']) . '" style="color:#4A4A4A;text-decoration:none">' . $this->esc($c['email_co']) . '</a></div>
       </div>
     </div>
   </div>
