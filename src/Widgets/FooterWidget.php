@@ -33,6 +33,7 @@ class FooterWidget extends Widget
                 ['name' => 'Wontia IA Annotation Manager', 'url' => '/ia-annotation', 'status' => 'available'],
                 ['name' => 'Wontia Medical Care', 'url' => '/wontia-medical-care', 'status' => 'available'],
                 ['name' => 'Wontia AIT', 'url' => '/wontia-ait', 'status' => 'development'],
+                ['name' => 'Wontia Data Collection', 'url' => '/wontia-data-collection-manager', 'status' => 'development'],
                 ['name' => 'Wontia Polaris', 'url' => '/wontia-polaris', 'status' => 'development'],
                 ['name' => 'Wontia Food Security', 'url' => '/#food-security', 'status' => 'development'],
                 ['name' => 'Wontia Health', 'url' => '/#domain-arch', 'status' => 'future'],

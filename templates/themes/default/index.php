@@ -134,6 +134,7 @@ if ($brandPrimary && preg_match('/^#[0-9a-fA-F]{6}$/', (string)$brandPrimary)):
         <div class="nd-sep"></div>
         <a href="/wontia-ait" class="nd-item"><span class="nd-dot" style="background:#D4A54A"></span>Wontia AIT<span class="nd-badge" style="background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
         <?php if ((int)\App\Core\Config::get('SITE_ID', 1) === 1): ?>
+        <a href="/wontia-data-collection-manager" class="nd-item"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Data Collection<span class="nd-badge" style="background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
         <a href="/wontia-polaris" class="nd-item"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Polaris<span class="nd-badge" style="background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
         <?php endif; ?>
         <a href="/#food-security" class="nd-item"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Food Security<span class="nd-badge" style="background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
@@ -164,6 +165,7 @@ if ($brandPrimary && preg_match('/^#[0-9a-fA-F]{6}$/', (string)$brandPrimary)):
     <?php endif; ?>
     <a href="/wontia-ait"><span class="nd-dot" style="background:#D4A54A"></span>Wontia AIT<span class="nd-badge" style="margin-left:auto;background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
     <?php if ((int)\App\Core\Config::get('SITE_ID', 1) === 1): ?>
+    <a href="/wontia-data-collection-manager"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Data Collection<span class="nd-badge" style="margin-left:auto;background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
     <a href="/wontia-polaris"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Polaris<span class="nd-badge" style="margin-left:auto;background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
     <?php endif; ?>
     <a href="/#food-security"><span class="nd-dot" style="background:#D4A54A"></span>Wontia Food Security<span class="nd-badge" style="margin-left:auto;background:#F7E8C8;color:#D4A54A"><?= htmlspecialchars(t('status_development', 'IN DEVELOPMENT')) ?></span></a>
