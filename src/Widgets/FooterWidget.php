@@ -28,7 +28,7 @@ class FooterWidget extends Widget
             ['key' => 'email_co', 'label' => 'CO Email', 'type' => 'text', 'default' => 'cliente@intsolcom.com'],
             ['key' => 'solutions', 'label' => 'Solutions (JSON)', 'type' => 'code', 'default' => json_encode([
                 ['name' => 'Wontia Business', 'url' => '/#business', 'status' => 'available'],
-                ['name' => 'Wontia AIP', 'url' => 'https://app.wontia.com/login', 'status' => 'available', 'child' => true],
+                ['name' => 'Wontia AIP', 'url' => '/wontia-aip', 'status' => 'available', 'child' => true],
                 ['name' => 'Wontia Web Intelligence', 'url' => '/#domain-arch', 'status' => 'available', 'child' => true],
                 ['name' => 'Wontia IA Annotation Manager', 'url' => '/ia-annotation', 'status' => 'available'],
                 ['name' => 'Wontia Medical Care', 'url' => '/wontia-medical-care', 'status' => 'available'],

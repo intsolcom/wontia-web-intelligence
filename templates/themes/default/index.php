@@ -125,7 +125,7 @@ if ($brandPrimary && preg_match('/^#[0-9a-fA-F]{6}$/', (string)$brandPrimary)):
       <button type="button" class="nav-sol" aria-haspopup="true" aria-expanded="false"><?= htmlspecialchars(t('nav_solutions', 'Solutions')) ?> <span class="nav-chev">&#9662;</span></button>
       <div class="nav-dropdown">
         <a href="/#business" class="nd-item"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Business<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
-        <a href="https://app.wontia.com/login" class="nd-item nd-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia AIP<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+        <a href="/wontia-aip" class="nd-item nd-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia AIP<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
         <a href="/#domain-arch" class="nd-item nd-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Web Intelligence<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
         <a href="/ia-annotation" class="nd-item"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia IA Annotation Manager<span class="nd-badge" style="background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
         <?php if ((int)\App\Core\Config::get('SITE_ID', 1) === 1): ?>
@@ -157,7 +157,7 @@ if ($brandPrimary && preg_match('/^#[0-9a-fA-F]{6}$/', (string)$brandPrimary)):
     <a href="/#tia-command"><?= htmlspecialchars(t('nav_tia', 'TIA')) ?></a>
     <div class="nm-title"><?= htmlspecialchars(t('nav_solutions', 'Solutions')) ?></div>
     <a href="/#business"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Business<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
-    <a href="https://app.wontia.com/login" class="nm-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia AIP<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
+    <a href="/wontia-aip" class="nm-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia AIP<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
     <a href="/#domain-arch" class="nm-child"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia Web Intelligence<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
     <a href="/ia-annotation"><span class="nd-dot" style="background:#4A9E6E"></span>Wontia IA Annotation Manager<span class="nd-badge" style="margin-left:auto;background:#D9F2E2;color:#4A9E6E"><?= htmlspecialchars(t('status_available', 'AVAILABLE')) ?></span></a>
     <?php if ((int)\App\Core\Config::get('SITE_ID', 1) === 1): ?>
