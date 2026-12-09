@@ -8,15 +8,20 @@ class FeaturesWidget extends Widget
     public static function configSchema(): array
     {
         return [
-            ['key' => 'title', 'label' => 'Section Title', 'type' => 'text', 'default' => ''],
-            ['key' => 'cards', 'label' => 'Feature Cards (JSON)', 'type' => 'code', 'default' => json_encode([
-                ['title' => 'Pipeline Inteligente', 'desc' => 'Visualiza cada oportunidad. TIA sugiere el siguiente paso.', 'svg_a' => 'pipeline', 'svg_b' => 'pipeline_hover'],
-                ['title' => 'Automatizacion', 'desc' => 'Flujos vinculados a cada etapa. Correos, WhatsApp, tareas.', 'svg_a' => 'automation', 'svg_b' => 'automation_hover'],
-                ['title' => 'Multi-Canal', 'desc' => 'WhatsApp, email, redes. Una sola bandeja unificada.', 'svg_a' => 'multichannel', 'svg_b' => 'multichannel_hover'],
-                ['title' => 'IA que Ejecuta', 'desc' => 'TIA redacta, envia, programa y analiza.', 'svg_a' => 'ai_exec', 'svg_b' => 'ai_exec_hover'],
-                ['title' => 'KPIs en Tiempo Real', 'desc' => 'Metricas vivas de conversion e ingresos.', 'svg_a' => 'kpi', 'svg_b' => 'kpi_hover'],
-                ['title' => 'Roles y Permisos', 'desc' => 'Cada rol ve lo que necesita. Sin friccion.', 'svg_a' => 'roles', 'svg_b' => 'roles_hover'],
-            ])],
+            ['key' => 'title', 'label' => 'Título de la sección', 'type' => 'text', 'default' => ''],
+            ['key' => 'key_prefix', 'label' => 'Prefijo de traducción', 'type' => 'text', 'default' => 'feat', 'group' => 'advanced', 'hint' => 'Técnico: prefijo de las claves i18n (ej. quien_). No cambiar salvo que se sepa.'],
+            ['key' => 'cards', 'label' => 'Tarjetas', 'type' => 'repeater', 'fields' => [
+                ['key' => 'title', 'label' => 'Título', 'type' => 'text'],
+                ['key' => 'desc', 'label' => 'Descripción', 'type' => 'textarea'],
+                ['key' => 'image', 'label' => 'Imagen (opcional)', 'type' => 'image'],
+            ], 'default' => [
+                ['title' => 'Pipeline Inteligente', 'desc' => 'Visualiza cada oportunidad. TIA sugiere el siguiente paso.', 'image' => ''],
+                ['title' => 'Automatizacion', 'desc' => 'Flujos vinculados a cada etapa. Correos, WhatsApp, tareas.', 'image' => ''],
+                ['title' => 'Multi-Canal', 'desc' => 'WhatsApp, email, redes. Una sola bandeja unificada.', 'image' => ''],
+                ['title' => 'IA que Ejecuta', 'desc' => 'TIA redacta, envia, programa y analiza.', 'image' => ''],
+                ['title' => 'KPIs en Tiempo Real', 'desc' => 'Metricas vivas de conversion e ingresos.', 'image' => ''],
+                ['title' => 'Roles y Permisos', 'desc' => 'Cada rol ve lo que necesita. Sin friccion.', 'image' => ''],
+            ]],
         ];
     }
 
