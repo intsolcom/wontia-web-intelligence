@@ -82,9 +82,9 @@ $sections = [
         'title' => 'Para quién es Wontia AIP',
         'key_prefix' => 'quien',
         'cards' => [
-            ['title' => 'Empresas', 'desc' => 'Equipos comerciales que quieren vender más con menos caos.', 'svg_a' => '', 'svg_b' => ''],
-            ['title' => 'Agencias de publicidad', 'desc' => 'Gestiona clientes, campañas y conversaciones desde un solo lugar.', 'svg_a' => '', 'svg_b' => ''],
-            ['title' => 'Marketeros y publicistas', 'desc' => 'Automatiza seguimientos y mide qué mensaje convierte mejor.', 'svg_a' => '', 'svg_b' => ''],
+            ['title' => 'Empresas', 'desc' => 'Equipos comerciales que quieren vender más con menos caos.', 'image' => '/assets/uploads/aip/para-quien-empresas.jpeg', 'svg_a' => '', 'svg_b' => ''],
+            ['title' => 'Agencias de publicidad', 'desc' => 'Gestiona clientes, campañas y conversaciones desde un solo lugar.', 'image' => '/assets/uploads/aip/para-quien-agencias.jpeg', 'svg_a' => '', 'svg_b' => ''],
+            ['title' => 'Marketeros y publicistas', 'desc' => 'Automatiza seguimientos y mide qué mensaje convierte mejor.', 'image' => '/assets/uploads/aip/para-quien-marketers.jpeg', 'svg_a' => '', 'svg_b' => ''],
             ['title' => 'Creadores digitales', 'desc' => 'Atiende a tu comunidad y convierte seguidores en clientes.', 'svg_a' => '', 'svg_b' => ''],
             ['title' => 'Venta digital', 'desc' => 'Catálogo, pedidos y postventa conectados a tus conversaciones.', 'svg_a' => '', 'svg_b' => ''],
             ['title' => 'Y cualquier negocio', 'desc' => 'Si vendes conversando, Wontia AIP se adapta a tu nicho.', 'svg_a' => '', 'svg_b' => ''],
