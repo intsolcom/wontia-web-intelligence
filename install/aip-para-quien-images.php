@@ -19,6 +19,9 @@ $images = [
     'Empresas' => '/assets/uploads/aip/para-quien-empresas.jpeg',
     'Agencias de publicidad' => '/assets/uploads/aip/para-quien-agencias.jpeg',
     'Marketeros y publicistas' => '/assets/uploads/aip/para-quien-marketers.jpeg',
+    'Creadores digitales' => '/assets/uploads/aip/para-quien-creadores.jpeg',
+    'Venta digital' => '/assets/uploads/aip/para-quien-venta-digital.jpeg',
+    'Y cualquier negocio' => '/assets/uploads/aip/para-quien-cualquier-negocio.jpeg',
 ];
 
 $changed = 0;
