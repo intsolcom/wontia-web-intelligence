@@ -86,9 +86,9 @@ $sections = [
         'title' => '¿Qué es Wontia AIP?',
         'key_prefix' => 'que',
         'cards' => [
-            ['title' => 'Todas tus conversaciones en un solo lugar', 'desc' => 'WhatsApp, Messenger, Instagram y correo: tus mensajes llegan a una sola bandeja, sin saltar de app en app.', 'svg_a' => '', 'svg_b' => ''],
-            ['title' => 'Tu asistente TIA', 'desc' => 'TIA responde, organiza y te sugiere el siguiente paso con cada cliente. Tú supervisas; ella ejecuta.', 'svg_a' => '', 'svg_b' => ''],
-            ['title' => 'Vende sin perder el hilo', 'desc' => 'Cada cliente con su historia, su etapa de venta y su próxima acción clara. Nada se queda en el olvido.', 'svg_a' => '', 'svg_b' => ''],
+            ['title' => 'Todas tus conversaciones en un solo lugar', 'desc' => 'WhatsApp, Messenger, Instagram y correo: tus mensajes llegan a una sola bandeja, sin saltar de app en app.', 'image' => '/assets/uploads/aip/que-conversaciones.jpeg', 'svg_a' => '', 'svg_b' => ''],
+            ['title' => 'Tu asistente TIA', 'desc' => 'TIA responde, organiza y te sugiere el siguiente paso con cada cliente. Tú supervisas; ella ejecuta.', 'image' => '/assets/uploads/aip/que-tia.jpeg', 'svg_a' => '', 'svg_b' => ''],
+            ['title' => 'Vende sin perder el hilo', 'desc' => 'Cada cliente con su historia, su etapa de venta y su próxima acción clara. Nada se queda en el olvido.', 'image' => '/assets/uploads/aip/que-vende.jpeg', 'svg_a' => '', 'svg_b' => ''],
         ],
     ]],
     ['aip-showcase', 'aip-showcase', 'Funcionalidades', [
